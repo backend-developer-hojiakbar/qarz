@@ -1,0 +1,171 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/vite.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <meta name="theme-color" content="#0D1117">
+    <title>Qarzdorlik Platformasi</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <style>
+      html, body {
+        height: 100%;
+      }
+      #root {
+        min-height: 100%;
+        display: flex;
+        flex-direction: column;
+      }
+      body {
+        font-family: 'Inter', sans-serif;
+        background-color: #0D1117;
+        color: #E0E0E0;
+      }
+      .animated-gradient-bg {
+        background: linear-gradient(-45deg, #1a2035, #2c3e50, #1a2035, #4a00e0);
+        background-size: 400% 400%;
+        animation: gradient 15s ease infinite;
+      }
+      @keyframes gradient {
+        0% { background-position: 0% 50%; }
+        50% { background-position: 100% 50%; }
+        100% { background-position: 0% 50%; }
+      }
+      .glassmorphism {
+        background: rgba(26, 32, 53, 0.6);
+        backdrop-filter: blur(16px);
+        -webkit-backdrop-filter: blur(16px);
+        border: 1px solid rgba(255, 255, 255, 0.1);
+      }
+      .accent-gradient-text {
+        background: linear-gradient(90deg, #00f2fe, #ff00c1);
+        -webkit-background-clip: text;
+        -webkit-text-fill-color: transparent;
+        background-clip: text;
+        text-fill-color: transparent;
+      }
+       .accent-gradient-bg {
+        background: linear-gradient(90deg, #00f2fe, #d600ff);
+        background-size: 200% 200%;
+        transition: background-position 0.5s ease;
+      }
+      .accent-gradient-bg:hover {
+        background-position: right center;
+      }
+      
+      /* Scrollbar styles for a modern look */
+      ::-webkit-scrollbar {
+        width: 8px;
+        height: 8px;
+      }
+      ::-webkit-scrollbar-track {
+        background: rgba(255, 255, 255, 0.05);
+        border-radius: 10px;
+      }
+      ::-webkit-scrollbar-thumb {
+        background: rgba(255, 255, 255, 0.2);
+        border-radius: 10px;
+      }
+      ::-webkit-scrollbar-thumb:hover {
+        background: rgba(255, 255, 255, 0.3);
+      }
+      
+      .no-scrollbar::-webkit-scrollbar {
+        display: none;
+      }
+      .no-scrollbar {
+        -ms-overflow-style: none;  /* IE and Edge */
+        scrollbar-width: none;  /* Firefox */
+      }
+
+      /* Animation classes */
+      .fade-in {
+        animation: fadeIn 0.5s ease-out forwards;
+      }
+      @keyframes fadeIn {
+        from { opacity: 0; }
+        to { opacity: 1; }
+      }
+      
+      .fade-in-up {
+        animation: fadeInUp 0.5s ease-out forwards;
+        opacity: 0;
+      }
+      @keyframes fadeInUp {
+        from {
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        to {
+            opacity: 1;
+            transform: translateY(0);
+        }
+      }
+      
+      /* Carousel Animation */
+      @keyframes scroll {
+          from { transform: translateX(0); }
+          to { transform: translateX(-100%); }
+      }
+      .scrolling-wrapper {
+          animation: scroll 40s linear infinite;
+      }
+
+      /* Modal transition styles */
+      .modal-backdrop {
+        transition: opacity 300ms ease-in-out;
+      }
+      .modal-content {
+        transition: opacity 300ms ease-in-out, transform 300ms ease-in-out;
+      }
+      .modal-enter .modal-backdrop {
+        opacity: 0;
+      }
+      .modal-enter-active .modal-backdrop {
+        opacity: 1;
+      }
+      .modal-exit .modal-backdrop {
+        opacity: 1;
+      }
+      .modal-exit-active .modal-backdrop {
+        opacity: 0;
+      }
+      .modal-enter .modal-content {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+      .modal-enter-active .modal-content {
+        opacity: 1;
+        transform: scale(1);
+      }
+      .modal-exit .modal-content {
+        opacity: 1;
+        transform: scale(1);
+      }
+      .modal-exit-active .modal-content {
+        opacity: 0;
+        transform: scale(0.95);
+      }
+    </style>
+  <script type="importmap">
+{
+  "imports": {
+    "react": "https://esm.sh/react@^19.1.1",
+    "react-dom/": "https://esm.sh/react-dom@^19.1.1/",
+    "react/": "https://esm.sh/react@^19.1.1/",
+    "@google/genai": "https://esm.sh/@google/genai",
+    "jspdf": "https://esm.sh/jspdf@2.5.1",
+    "qrcode": "https://esm.sh/qrcode@1.5.3"
+  }
+}
+</script>
+<link rel="stylesheet" href="/index.css">
+</head>
+  <body class="animated-gradient-bg">
+    <div id="root"></div>
+  <script type="module" src="/index.tsx"></script>
+</body>
+</html>

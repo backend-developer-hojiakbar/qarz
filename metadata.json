@@ -1,0 +1,7 @@
+{
+  "name": "Qarzdorlik Platformasi full",
+  "description": "ko'p tillik full\n",
+  "requestFramePermissions": [
+    "camera"
+  ]
+}
